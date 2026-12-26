@@ -231,6 +231,13 @@ For a broader beginner reference covering the Arduino Uno R3 board, its pins, se
 
 Use that guide as background while working through the examples here.
 
+## Related projects and guides
+
+- Continue with the [Arduino ultrasonic sensor projects](https://github.com/vayuyaan13/arduino-ultrasonic-sensor-projects) repository for HC-SR04 distance measurement and obstacle detection.
+- Explore the [Arduino smart dustbin project](https://github.com/vayuyaan13/arduino-smart-dustbin-project) for a practical sensor-and-servo application.
+- Compare wireless development options in the [ESP32 beginner projects](https://github.com/vayuyaan13/esp32-beginner-projects) repository.
+- Read the [Arduino Uno R3 complete beginner guide](https://vayuyaan.com/blog/arduino-uno-r3-complete-guide-for-beginners/) for board features, setup, pins, and programming basics.
+
 ## License
 
 This project is released under the MIT License.
