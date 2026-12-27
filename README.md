@@ -247,3 +247,8 @@ For additional beginner projects and wiring examples, see the [Arduino Uno R3 gu
 ## License
 
 This project is released under the MIT License.
+
+
+## Additional practical guide
+
+For a focused MAX7219 8x8 LED matrix wiring and fault-checking checklist, see the [Arduino MAX7219 matrix practical notes](guides/arduino-max7219-matrix-practical-notes.md).
