@@ -238,6 +238,12 @@ Use that guide as background while working through the examples here.
 - Compare wireless development options in the [ESP32 beginner projects](https://github.com/vayuyaan13/esp32-beginner-projects) repository.
 - Read the [Arduino Uno R3 complete beginner guide](https://vayuyaan.com/blog/arduino-uno-r3-complete-guide-for-beginners/) for board features, setup, pins, and programming basics.
 
+## More Arduino Uno references
+
+For a visual explanation of the board's digital and analog pins, read the [Arduino Uno pin guide on Webflow](https://vayuyaan.webflow.io/articles/understanding-arduino-digital-and-analog-pins).
+
+For additional beginner projects and wiring examples, see the [Arduino Uno R3 guide on Medium](https://vayuyaan.medium.com/arduino-uno-r3-complete-guide-for-beginners-fd8c7).
+
 ## License
 
 This project is released under the MIT License.
