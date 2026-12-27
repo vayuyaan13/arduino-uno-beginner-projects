@@ -252,3 +252,78 @@ This project is released under the MIT License.
 ## Additional practical guide
 
 For a focused MAX7219 8x8 LED matrix wiring and fault-checking checklist, see the [Arduino MAX7219 matrix practical notes](guides/arduino-max7219-matrix-practical-notes.md).
+
+
+---
+
+## Practical guide: Arduino Uno R3 sensor interfacing
+
+The Arduino Uno R3 can read digital and analog signals from sensor modules and use those readings to control outputs. A useful way to learn sensor interfacing is to start with one module, verify its wiring, inspect readings in the Serial Monitor, and only then add motors or other moving parts.
+
+### 1. Identify the sensor output
+
+Before wiring a sensor, check whether it provides a digital output, an analog voltage, or a communication interface such as I2C or SPI. A digital module generally reports a HIGH or LOW state. An analog sensor produces a voltage that the Uno reads with `analogRead()`. Modules that use I2C or SPI need the correct bus pins and library.
+
+Check the module's supply-voltage requirements before connecting it. Some modules operate at 5 V, while others use 3.3 V logic and are not designed for direct 5 V signals.
+
+### 2. Connect and test an HC-SR04 ultrasonic sensor
+
+A common beginner example is the HC-SR04. Connect VCC to 5 V, GND to GND, TRIG to digital pin 9 and ECHO to digital pin 10. Keep the wiring short while testing.
+
+```cpp
+const byte TRIG_PIN = 9;
+const byte ECHO_PIN = 10;
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(TRIG_PIN, OUTPUT);
+  pinMode(ECHO_PIN, INPUT);
+}
+
+void loop() {
+  digitalWrite(TRIG_PIN, LOW);
+  delayMicroseconds(2);
+  digitalWrite(TRIG_PIN, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG_PIN, LOW);
+
+  unsigned long duration = pulseIn(ECHO_PIN, HIGH, 30000);
+
+  if (duration == 0) {
+    Serial.println("No echo received");
+  } else {
+    float distanceCm = duration * 0.0343f / 2.0f;
+    Serial.print("Distance: ");
+    Serial.print(distanceCm, 1);
+    Serial.println(" cm");
+  }
+
+  delay(100);
+}
+```
+
+The calculation uses the approximate speed of sound in air and divides the round-trip travel distance by two. Readings depend on target size, angle, surface and environment, so treat the result as an estimate rather than a precision measurement.
+
+### 3. Add an output only after the sensor works
+
+Once the sensor readings are stable, use the value to control an LED, buzzer or motor driver. Do not connect a DC motor directly to an Uno I/O pin. Use a suitable driver board and a separate motor supply where required. Join the grounds when the control signal and driver supply need a common reference.
+
+For servo projects, use the Servo library and provide a supply capable of handling the servo's current demand. A servo that causes resets or jitter often points to a weak supply, loose wiring or a mechanical load that is binding.
+
+### 4. A simple sensor debugging sequence
+
+1. Confirm the module's pin labels and operating voltage.
+2. Check VCC and GND before testing the signal.
+3. Upload a small sketch that reads only the sensor.
+4. Print raw readings to the Serial Monitor.
+5. Compare readings at several known distances or conditions.
+6. Add the output device after the sensor behaves consistently.
+7. Check power and grounding again when motors or servos are added.
+
+### 5. Continue with focused wiring references
+
+For the board itself, see the [Arduino Uno R3 complete guide for beginners](https://vayuyaan.com/blog/arduino-uno-r3-complete-guide-for-beginners/). It covers the board, pins and basic setup. For the sensor, use the [HC-SR04 ultrasonic sensor guide](https://vayuyaan.com/blog/learn-everything-about-ultrasonic-sensor-hc-sr04/) for its wiring and operating principles.
+
+If the sensor is being used in an obstacle-detection build, the [Arduino line follower IR sensor calibration guide](https://vayuyaan13.github.io/vayuyaan/arduino-line-follower-ir-sensor-calibration/) is a useful related example of checking sensor response before tuning the robot.
+
+For a practical project that combines distance sensing with an actuator, see the [Arduino smart dustbin using an ultrasonic sensor](https://vayuyaan.com/blog/smart-dustbin-using-arduino-and-ultrasonic-sensor/). The key principle is to test each input and output independently before combining them.
