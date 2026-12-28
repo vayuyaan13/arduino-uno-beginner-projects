@@ -1,3 +1,14 @@
+---
+title: "Arduino MAX7219 Matrix: Practical Wiring and Troubleshooting Notes"
+description: "Wire a MAX7219 8x8 LED matrix to Arduino Uno, understand DIN CLK and CS signals, and troubleshoot blank, flickering or rotated displays."
+excerpt: "A practical MAX7219 and Arduino Uno reference covering module pins, wiring checks, display behaviour, chained modules and common troubleshooting symptoms."
+featured_image: "../images/max7219-featured.svg"
+image_alt: "Arduino Uno connected to a MAX7219 8 by 8 LED matrix display"
+---
+
+![Arduino Uno and MAX7219 8x8 LED matrix module](../images/max7219-featured.svg)
+
+
 # Arduino MAX7219 Matrix: Practical Wiring and Troubleshooting Notes
 
 A focused companion resource for builders who are wiring a MAX7219 8x8 LED matrix to an Arduino Uno and need a repeatable way to check the hardware, data signals and display behaviour.
@@ -21,6 +32,10 @@ This is a common wiring arrangement, not a universal physical pin order. Read th
 
 For the compatible module, specifications and availability, see the [MAX7219 Dot Matrix LED Display Module for Arduino Uno](https://vayuyaan.com/shop/electronic-modules/max7219-dot-matrix-led-display-module-for-arduino-uno/).
 
+
+
+![MAX7219 module wiring to Arduino Uno with DIN, CLK, CS, VCC and GND labels](../images/max7219-wiring.svg)
+
 ## A quick hardware-first test sequence
 
 1. Disconnect USB power before changing wires.
@@ -40,6 +55,10 @@ If the module remains blank, verify its power and signal wiring before changing 
 - **VCC/GND:** supply and reference connections for the module.
 
 The MAX7219 manages the LED matrix scanning. This is why an Uno can control a matrix using a small number of signal pins rather than controlling every LED individually.
+
+
+
+![MAX7219 LED matrix troubleshooting checks for blank display, flicker, orientation and daisy chaining](../images/max7219-troubleshooting.svg)
 
 ## Common symptoms and checks
 
